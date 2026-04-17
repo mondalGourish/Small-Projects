@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wassup Buddy</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+    <h3>All Chats</h3>
+    <form method="GET" action="/chats/new">
+        <button>New Chat!</button>
+    </form>
+    <br>
+    <% for(let chat of chats){ %>
+    <div class = "chat">
+        <p>From:<b> <%= chat.from %></b></p>
+        <div class ="msg">
+            <p>Msg: <%= chat.msg %></p>
+            <form method="GET" action="/chats/<%= chat._id %>/edit">
+            <button>Edit</button>
+            </form>
+            <br>
+            <form method="POST" action="/chats/<%= chat._id %>?_method=DELETE" onSubmit="return confirmDelete()">
+            <button>DELETE</button>
+            </form>
+            <form method="GET" action="/chats/<%= chat._id %>">
+                <button>Show</button>
+            </form>
+        </div>
+        <p>Received By: <b><%= chat.to %></b></p>
+        <hr>
+        <!-- the date comes like this "Sat Feb 14 2026 10:03:48 GMT+0530 (India Standard Time)" -->
+         <!-- so to take out only the date and time we are doing this -->
+        <p><%= chat.created_at.toString().split(" ")[4] %></p>
+        <p><%= chat.created_at.toString().split(" ").slice(0,4).join(" ") %></p>
+
+        
+    </div>
+    <br/><br>
+<% } %>
+<script>
+    function confirmDelete(){
+        let confirmAction = confirm("Sure to delete the chat?");
+        if(confirmAction){
+            alert("chat deleted successfully");
+            return true;
+        }else{
+            return false;
+        }
+    }
+</script>
+</body>
+</html>
